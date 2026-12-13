@@ -1,0 +1,11 @@
+// Extra (BSM) particles for Geant4, loaded via DDSim physics.pdgfile
+// (DDG4 Geant4ExtraParticles plugin).  Format as DDG4/examples/particle.tbl:
+// chg = 3 x electric charge, mass/width in GeV, lifetime = c*tau in mm.
+// Nominal masses/widths; kinematics always come from the event record.
+//
+//       ID name                  chg       mass    total width   lifetime
+//
+// ALP 'ax' from the ALP_linear UFO model (arXiv:1701.05379)
+    9000005 ax                      0      1.00000     0.00010   0.00000E+00
+// B-L gauge boson 'X' from the B-L UFO model (a Z'; PDG would call it 32)
+    6000001 X                       0    100.00000     1.00000   0.00000E+00

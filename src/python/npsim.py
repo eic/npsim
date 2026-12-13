@@ -10,6 +10,7 @@ Modified with standard EIC EPIC requirements.
 from __future__ import absolute_import, unicode_literals
 import json
 import logging
+import os
 import sys
 
 from DDSim.DD4hepSimulation import DD4hepSimulation
@@ -22,6 +23,16 @@ if __name__ == "__main__":
   RUNNER = DD4hepSimulation()
 
   RUNNER.part.userParticleHandler = "Geant4TVEicParticleHandler"
+
+  # Define extra (BSM) particles for Geant4 (overridable via --physics.pdgfile)
+  _basedir = os.path.dirname(os.path.realpath(__file__))
+  for _pdgfile in [
+    os.path.join(_basedir, "extra_particles.tbl"),  # source/build tree
+    os.path.normpath(os.path.join(_basedir, "..", "share", "npsim", "extra_particles.tbl")),  # install tree
+  ]:
+    if os.path.exists(_pdgfile):
+      RUNNER.physics.pdgfile = _pdgfile
+      break
 
   # Parse remaining options (command line and steering file override above)
   # This is done before updating the settings to workaround issue reported in

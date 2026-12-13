@@ -13,3 +13,7 @@ install(PROGRAMS
   npsim.py
   DESTINATION bin
   )
+install(FILES
+  extra_particles.tbl
+  DESTINATION share/npsim
+  )
