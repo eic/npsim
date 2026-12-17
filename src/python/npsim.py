@@ -161,6 +161,14 @@ if __name__ == "__main__":
     }
   ]
 
+  # 2DStrip ("see MPGDTrackerDigi"): We want to prevent thin SUBVOLUMES from generating hits
+  RUNNER.filter.filters["reject_vol_name"] = dict(
+    name="VolumeNameRejectFilter/RejectTargetString",
+    parameter={"TargetString": "ThinGap"}
+  )
+  RUNNER.filter.mapDetFilter['InnerMPGDBarrel'] = 'reject_vol_name'
+  RUNNER.filter.mapDetFilter['MPGDOuterBarrel'] = 'reject_vol_name'
+
   try:
     sys.exit(RUNNER.run())
   except NameError as e:
