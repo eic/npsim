@@ -29,13 +29,6 @@ namespace dd4hep {
     protected:
       std::string m_targetString;
 
-      mutable bool m_initialized{false};
-
-      void initialize() const {
-        if (m_initialized) return;
-        m_initialized = true;
-      }
-
     public:
       VolumeNameRejectFilter(Geant4Context* ctxt, const std::string& name)
         : Geant4Filter(ctxt, name) {
@@ -45,22 +38,21 @@ namespace dd4hep {
       virtual ~VolumeNameRejectFilter() = default;
 
       virtual bool operator()(const G4Step* step) const override {
-        initialize();
 
         const G4VTouchable* touchable = step->GetPreStepPoint()->GetTouchable();
         if (!touchable || !touchable->GetVolume()) {
           return true;
         }
-	// Get the name of the current volume, i.e. @ depth = 0.
-	// (It is expected to be something like: 
-	//  "AV_166!InnerMPGDBarrelModule_fwd_40#40!phiStripThinGap_13#13",
-	// w/ its distinctive string at the end. => Therefore, reverse finding.)
-	std::string volName = touchable->GetVolume(0)->GetName();
-	if (volName.rfind(m_targetString) != std::string::npos) {
-	  printout(DEBUG, name(), "Rejecting hit from volume \"%s\"", volName.c_str());
-	  return false;
-	}
-	return true;
+        // Get the name of the current volume, i.e. @ depth = 0.
+        // (It is expected to be something like: 
+        //  "AV_166!InnerMPGDBarrelModule_fwd_40#40!phiStripThinGap_13#13",
+      	// w/ its distinctive string at the end. => Therefore, reverse finding.)
+        std::string volName = touchable->GetVolume(0)->GetName();
+        if (volName.rfind(m_targetString) != std::string::npos) {
+          printout(DEBUG, name(), "Rejecting hit from volume \"%s\"", volName.c_str());
+          return false;
+        }
+        return true;
       }
     };
 
